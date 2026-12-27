@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Downloading Smart Work App...</title>
+  <style>
+    body { background:#0d1117; color:#fff; font-family:sans-serif; display:flex; align-items:center; justify-content:center; height:100vh; margin:0; text-align:center; padding:20px; }
+    .box { background:#161b22; border:1px solid #30363d; border-radius:14px; padding:24px; max-width:380px; }
+    .code { color:#3fb950; font-size:20px; font-weight:bold; margin:10px 0; }
+    a { display:inline-block; margin-top:14px; padding:12px 20px; background:#2ea043; color:#fff; text-decoration:none; border-radius:8px; font-weight:bold; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Smart Work App</h2>
+    <p>Starting direct APK download...</p>
+    <div id="refBox" class="code"></div>
+    <a id="dlBtn" href="https://github.com/shyanukumar9863-ai/Smart-Work-App/releases">Download APK Now</a>
+  </div>
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw_ZIVwBaPT27J2hnu3fg65IeICilRXz7nhmMBRgDE95dYb0I9zo1g3-wl0t_TRX6Cv1A/exec";
+    const FALLBACK_APK = "https://github.com/shyanukumar9863-ai/Smart-Work-App/releases";
+    const params = new URLSearchParams(window.location.search);
+    const ref = (params.get("ref") || "").trim().toUpperCase();
+
+    if (ref) {
+      document.getElementById("refBox").innerText = "Refer Code: " + ref;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(ref).catch(() => {});
+      }
+    }
+
+    fetch(SCRIPT_URL + "?action=get_config&t=" + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        const cfg = data.config || data;
+        const apkUrl = (cfg.smartwork_apk_url || cfg.download_url || FALLBACK_APK).trim();
+        document.getElementById("dlBtn").href = apkUrl;
+        window.location.href = apkUrl;
+      })
+      .catch(() => {
+        window.location.href = FALLBACK_APK;
+      });
+  </script>
+</body>
+</html>
